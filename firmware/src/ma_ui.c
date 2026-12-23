@@ -1136,6 +1136,19 @@ static void mu_load_set(ma_ui *u, int i)
     g->sound_sig++;
 }
 
+/* how many steps the knob's value has from end to end (0: a list, an action), for the faster turns (knob_accel.h) */
+int mu_knob_steps(const ma_ui *u, int k)
+{
+    if (k == MU_K_SELECT)
+        return 220 - 60;                             /* the tempo */
+    if (k == MU_K_ALGO)
+        return 1000;                               /* the songs */
+    if (k < MU_K1 || k > MU_K4)
+        return 0;
+    const mu_cdef *c = &mu_cards(u)[k - MU_K1];
+    return c->kind == SC_NUM || c->kind == SC_ANGLE || c->kind == SC_SIGNED ? (c->hi - c->lo) / c->step : 0;
+}
+
 void mu_knob(ma_ui *u, int k, int d)
 {
     ma_groove *g = u->g;

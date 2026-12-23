@@ -87,6 +87,7 @@ typedef struct {
 
 void mu_init(ma_ui *u, ma_groove *g);
 void mu_knob(ma_ui *u, int knob, int delta);
+int mu_knob_steps(const ma_ui *u, int knob);   /* its value's steps from end to end, 0: a list */
 void mu_button(ma_ui *u, int button, bool down);
 void mu_key(ma_ui *u, int note, bool down);
 void mu_tick(ma_ui *u, int ms);           /* timers; every frame */

@@ -1,6 +1,11 @@
-# Manta 1.2
+# Manta 1.2.1
 
 A Latin band on the FM-1: generative grooves on the clave, the player leading it and taking the solo.
+
+New in 1.2.1:
+
+Faster knobs: a quick turn goes up to eight times as far on wide values (the tempo, the songs, PAN 3D's ANGLE);
+a slow turn is a step a click as ever. Styles, sounds and other lists stay a step a click at any speed.
 
 New in 1.2:
 

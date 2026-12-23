@@ -466,6 +466,8 @@ EXPORT uint32_t web_playing(void) { return ma_g.playing; }
 /* Manta's own, for the page and the test: the bar playing, the page shown, the style, the version */
 EXPORT uint32_t web_da_bar(void) { return (uint32_t)ma_g.bar; }
 EXPORT uint32_t web_da_page(void) { return (uint32_t)ma_u.page; }
+EXPORT uint32_t web_da_bpm(void) { return ma_g.s.bpm; }
+EXPORT uint32_t web_da_song(void) { return ma_g.next_song >= 0 ? (uint32_t)ma_g.next_song : ma_g.s.song; }
 EXPORT uint32_t web_da_style(void) { return (uint32_t)ma_g.s.style; }
 EXPORT const char *web_da_version(void) { return MA_VERSION; }
 EXPORT uint32_t web_sample_rate(void) { return FS; }

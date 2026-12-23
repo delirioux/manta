@@ -12,5 +12,7 @@ cc -std=c11 -O2 -Wall -Wextra -Wshadow -Wdouble-promotion -Werror -Ifirmware/src
    -o build/host/ma_groove.o
 cc -std=c11 -O2 -Wall -Ifirmware/src -o build/host/ma_groove_test tests/ma_groove_test.c firmware/src/ma_groove.c -lm
 build/host/ma_groove_test
+cc -std=c11 -O2 -Wall -Wextra -Werror -Ifirmware/src -o build/host/knob_accel_test tests/knob_accel_test.c
+build/host/knob_accel_test
 sh tests/ma_ui_test.sh build/ma_ui
 echo "ma_tests: all passed"

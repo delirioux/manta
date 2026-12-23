@@ -11,6 +11,7 @@
  *     acts), a part's sound loaded when it changed (a preset load is the main loop's), the cards into the tracks,
  *     the LEDs, the settings and sets saved while stopped, the screen.
  * Tracks: 1 PIANO, 2 BASS, 3 HORNS, 4 PERC (ma_sounds.h). */
+#include "knob_accel.h"
 #include "ma_groove.h"
 #include "ma_sounds.h"
 #include "ma_ui.h"
@@ -318,6 +319,7 @@ static void ma_fw_init(void)
 
 /* ---- the main loop ----------------------------------------------------------------------------------------------- */
 static uint32_t ma_notes_prev;
+static knob_accel_t ma_acc[NE];                          /* the knobs' speed */
 static void ma_input(void)
 {
     uint32_t released = 0, pressed = fm1_input_edges(&released), b, k;
@@ -340,7 +342,7 @@ static void ma_input(void)
         int32_t s = panel_enc(k);
         if (s) {
             fm1_irq_off();
-            mu_knob(&ma_u, KNOB[k], s);
+            mu_knob(&ma_u, KNOB[k], knob_accel(&ma_acc[k], fm1_ms, s, mu_knob_steps(&ma_u, KNOB[k])));
             fm1_irq_on();
         }
     }
