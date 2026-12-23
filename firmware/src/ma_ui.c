@@ -97,6 +97,7 @@ typedef struct {
 } mu_cdef;
 #define SS_(f) ((uint8_t)__builtin_offsetof(ma_settings, f))
 static const char *const SN_ONOFF[] = {"OFF", "ON"};
+static const char *const SN_ARC[] = {"OFF", "ON", "LOOP"};   /* (ON: the next song after each round; LOOP: the same) */
 static const char *const SN_LOOK[] = {"FLAT", "LINE"};
 static const char *const SN_CLAVE[] = {"3-2", "2-3"};
 static const char *const SN_SOLO[] = {"OFF", "PHRASE", "KEYS"};
@@ -138,7 +139,7 @@ static const mu_cdef MU_CARDS[MU_PAGES][4] = {
                       C_LIST("BASS", tumbao, SN_PATTERN), C_LIST("FILLS", fills, SN_FILLS)},
     [MU_PG_MIX] = {C_NUM("PIANO", lvl[0]), C_NUM("BASS", lvl[1]), C_NUM("HORNS", lvl[2]), C_NUM("PERC", lvl[3])},
     [MU_PG_SPACE] = {C_NUM("ROOM", room), C_NUM("PLATE", plate), C_NUM("WARMTH", warmth), C_NUM("WIDTH", width)},
-    [MU_PG_ARC] = {C_LIST("ARC", arc, SN_ONOFF), C_VALS("VERSO", verse, SV_SECTION), C_VALS("MON", mbars, SV_SECTION),
+    [MU_PG_ARC] = {C_LIST("ARC", arc, SN_ARC), C_VALS("VERSO", verse, SV_SECTION), C_VALS("MON", mbars, SV_SECTION),
                    C_LIST("MAMBO", mambo, SN_ONOFF)},
     [MU_PG_SETS] = {{"SET", 0, SC_SETSEL, 0, MA_SETS - 1, 1, 0, 0}, {"LOAD", 0, SC_LOAD, 0, 0, 1, 0, 0},
                     {"STORE", 0, SC_STORE, 0, 0, 1, 0, 0}, {"CLEAR", 0, SC_CLEAR, 0, 0, 1, 0, 0}},
@@ -1128,6 +1129,7 @@ static void mu_load_set(ma_ui *u, int i)
         ma_edit_end(g, false);
     ma_all_off(g);
     g->s = s;
+    g->own = false;                                /* (a set stays the song it is until another is picked) */
     *ma_pats_now() = *ma_pats_set(i);              /* (the parts' own patterns: the set's) */
     g->next_style = g->next_song = -1;
     ma_rebuild(g);

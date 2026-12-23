@@ -157,6 +157,8 @@ typedef struct {
     /* what waits for the next bar line */
     int next_style;                                /* -1 none */
     int next_song;                                 /* -1 none */
+    bool own;                                      /* the song is as it came in: ARC may move on to the next */
+    uint8_t own_chords, own_snd[3];                /* its loop and sounds then */
     bool mambo_next;                               /* SEQ: the mambo from the next bar */
     bool mambo_live;                               /* ARC off: the horns' riff on (SEQ toggles it) */
     /* performance */

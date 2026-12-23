@@ -1,8 +1,17 @@
-# Manta 1.1
+# Manta 1.2
 
 A Latin band on the FM-1: generative grooves on the clave, the player leading it and taking the solo.
 
-New in 1.1:
+New in 1.2:
+
+- Another song at every power-on, in the style and with the settings you left; until now it was the last one again,
+  on a new FM-1 always song 1.
+- ARC ON goes on to the next song after each full round, with its own chords and sounds. ARC's new LOOP keeps the
+  same song round and round, as ON did before.
+- What you made yours stays: with a chord loop or a sound picked by hand, a part of your own playing, or a set loaded, the song does not
+  move on until you pick another one (ALGORITHM).
+
+From 1.1:
 
 - Fuller sound: the bass louder and heard on the FM-1's own speaker, every bass sound evened out; TPT+TBN a section of
   three, two trumpets and the trombone under them doubling the lead, its body back, spread across the stereo with WIDTH.

@@ -6,7 +6,7 @@ Knob 1 to 4 turn the four cards on the screen. A page's button pressed again goe
 
 ## Playing
 
-PLAY starts with the intro (with ARC on) and stops. Held while playing, it fades the song out over eight seconds, FADE OUT on the screen, and stops; a tap during the fade stops at once. PRESETS opens the list of the twelve styles while you turn,
+Every power-on brings another song in the style you left. PLAY starts with the intro (with ARC on) and stops. Held while playing, it fades the song out over eight seconds, FADE OUT on the screen, and stops; a tap during the fade stops at once. PRESETS opens the list of the twelve styles while you turn,
 CALIENTE on the left, NOCHE on the right; the chosen one comes in on the next bar line, NEXT in the header until it
 does. ALGORITHM picks a new song in the same style on the next bar: its number seeds the chord loop, the riffs, the
 melody and the sounds, so a song always comes back the same. SELECT is the tempo, MASTER the volume.
@@ -83,7 +83,7 @@ and on, and SEQ and REC are yours to shape it.
 | **GROOVE** (ARP) | **SWING** on the sixteenths (salsa plays it straight, cumbia and bossa a little swung). **PIANO** the montuno's pattern, 1 to 4 of the style's own (the GUITAR has two a style: 1 and 3 the first, 2 and 4 the second). **BASS** the tumbao's pattern, 1 to 4. **FILLS** every 8, 4 or 2 bars, or none: the timbal's and the conga's fills into the next phrase. |
 | **MIX** (GLO) | the four parts' levels. |
 | **SPACE** (GLO again) | **ROOM** how much of the hall, and how long it rings: an open, airy hall, its low-mids kept out of the tail. **PLATE** more of the room on the horns and the piano. **WARMTH** a softer top, as an old record. **WIDTH** the stereo spread of the percussion and the piano. |
-| **ARC** (ENV) | **ARC** on: the song has its form (above); off: the montuno on and on. **VERSO** 8 or 16 bars. **MON** the montuno, 8 or 16 bars. **MAMBO** the mambo and the moña in the form or not. |
+| **ARC** (ENV) | **ARC** ON: the song has its form (above), then the next song (one you changed by hand, or a set's, stays); LOOP: the same song again; OFF: the montuno on and on. **VERSO** 8 or 16 bars. **MON** the montuno, 8 or 16 bars. **MAMBO** the mambo and the moña in the form or not. |
 | **HARMONY** (ENV again) | **VAMP** ON: with ARC on, the montuno, the mambo and the moña leave the song's loop for a vamp of their own, a bar a chord: in minor the tonic and the dominant's seventh (i V7), in major the son's I IV V7 IV. **MOD** the key changing: OFF; LIFT, the mambo and the moña a whole tone up, back down for the cierre; ROUND (the default), each round from the tema a fourth up, as a descarga wanders (kept within a tritone of the song's key). The chords' names, the keys' glow and SNAP follow the key playing. The panel: the song's loop, the vamp and the key now. |
 | **SETS** (SAVE) | Eight sets: the whole song, style and all. **SET** picks one, **LOAD** and **STORE** turned right do it, **CLEAR** turned right three times empties it. |
 | **MENU** (hold HOME) | **COLOR** the palette: HAVANA by default (mango and palm), and Felucca's. **LOOK** FLAT or LINE. **SNAP** the keys: OFF, as you press them (the default), or ON, onto the scale. The panel: the version and the CPU, the audio's load. |

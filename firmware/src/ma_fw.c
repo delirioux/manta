@@ -274,6 +274,19 @@ static void ma_splash(void)
 }
 
 /* ---- start ------------------------------------------------------------------------------------------------------ */
+/* another song at every power-on: the ADC's noise and the clock's start, as Tuna's */
+static uint32_t ma_entropy(void)
+{
+    uint32_t h = 2166136261u;
+    for (int i = 0; i < 64; i++) {
+        h = (h ^ (uint32_t)fm1_adc_read(FM1_ADC_BATT)) * 16777619u;
+        h = (h ^ (uint32_t)fm1_adc_read(FM1_ADC_MASTER)) * 16777619u;
+        h = (h ^ fm1_ticks()) * 16777619u;
+        h ^= h >> 15;
+    }
+    return h;
+}
+
 static void ma_fw_init(void)
 {
     uint32_t i;
@@ -295,7 +308,7 @@ static void ma_fw_init(void)
     ma_init(&ma_g, (float)FS);
     ma_settings_load();
     ma_g.s.palette = (uint8_t)(settings.palette % NPALETTES);
-    ma_rebuild(&ma_g);
+    ma_queue_song(&ma_g, (int)(ma_entropy() % 1000u));       /* (the style and the rest as last left; stopped: at once) */
     ma_set_sound(&ma_g, ma_sound, 0);
     mu_init(&ma_u, &ma_g);
     ma_sets_load();

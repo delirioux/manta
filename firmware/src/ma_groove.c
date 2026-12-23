@@ -309,7 +309,7 @@ void ma_settings_fix(ma_settings *s)
     s->plate = (uint8_t)clampi(s->plate, 0, 100);
     s->warmth = (uint8_t)clampi(s->warmth, 0, 100);
     s->width = (uint8_t)clampi(s->width, 0, 100);
-    s->arc = (uint8_t)(s->arc ? 1 : 0);
+    s->arc = (uint8_t)(s->arc > 2 ? 1 : s->arc);   /* (2: LOOP) */
     s->verse = (uint8_t)(s->verse >= 16 ? 16 : 8);
     s->mbars = (uint8_t)(s->mbars >= 16 ? 16 : 8);
     s->mambo = (uint8_t)(s->mambo ? 1 : 0);
@@ -820,6 +820,7 @@ uint32_t ma_lane_bits(const ma_groove *g, int lane, int bar)
 }
 
 /* ---- the engine ------------------------------------------------------------------------------------------- */
+static void own_now(ma_groove *g);
 void ma_init(ma_groove *g, float sample_rate)
 {
     memset(g, 0, sizeof *g);
@@ -850,6 +851,7 @@ void ma_init(ma_groove *g, float sample_rate)
     for (int p = 0; p < MA_PARTS; ++p)
         g->tone[p] = 127;
     g->pan_horns = 64;
+    own_now(g);
     ma_rebuild(g);
 }
 
@@ -1071,6 +1073,37 @@ static bool vrs_piano_of(const ma_groove *g)
     return (xs(&r) >> 7) & 1u;
 }
 
+/* the song as it came in: its loop and its sounds. Changed by hand, or a set loaded, the song stays (song_moves) */
+static void own_now(ma_groove *g)
+{
+    g->own_chords = g->s.chords;
+    for (int i = 0; i < 3; ++i)
+        g->own_snd[i] = g->s.snd[i];
+    g->own = true;
+}
+
+/* ARC ON: after a full round the next song; LOOP, or a song made yours: the same one round again */
+static bool song_moves(const ma_groove *g)
+{
+    if (g->edit >= 0 || (g->s.mine & pats_now.has))   /* (a part of your own playing, or being written) */
+        return false;
+    return g->s.arc == 1 && g->own && g->s.chords == g->own_chords &&
+           g->s.snd[0] == g->own_snd[0] && g->s.snd[1] == g->own_snd[1] && g->s.snd[2] == g->own_snd[2];
+}
+
+/* a song in now: its loop (and sounds) from the style's */
+static void song_in(ma_groove *g, int song)
+{
+    g->s.song = (uint16_t)song;
+    uint32_t r = (uint32_t)g->s.song * 2246822519u + (uint32_t)g->s.style;
+    g->s.chords = MA_STYLE[g->s.style].loops[rnd_n(&r, 4)];
+    ma_song_sounds(&g->s);
+    g->sound_sig++;
+    g->next_song = -1;
+    ma_rebuild(g);
+    own_now(g);
+}
+
 /* the band's hits, a bar each: the clave's own figure (0, the song's last cierre), and the cierres and moñas a salsa
  * band throws in, off the beat, pushed onto the 'and's and the anticipations. X a hard stab, x a lighter one, L the
  * last hit held */
@@ -1123,17 +1156,12 @@ static void bar_line(ma_groove *g)
         }
         g->next_style = -1;
         g->next_song = -1;
+        own_now(g);
         g->sound_sig++;
         ma_all_off(g);
         ma_rebuild(g);
     } else if (g->next_song >= 0) {
-        g->s.song = (uint16_t)g->next_song;
-        uint32_t r = (uint32_t)g->s.song * 2246822519u + (uint32_t)g->s.style;
-        g->s.chords = MA_STYLE[g->s.style].loops[rnd_n(&r, 4)];
-        ma_song_sounds(&g->s);
-        g->sound_sig++;
-        g->next_song = -1;
-        ma_rebuild(g);
+        song_in(g, g->next_song);
     }
     if (g->hit_wait) {                             /* BAND HIT tapped: its cierre this bar, the next figure (by the song,
                                                     * so each song goes through them its own way) */
@@ -1164,7 +1192,10 @@ static void bar_line(ma_groove *g)
                 g->round++;
                 g->phr_var++;
                 g->riff_var++;
-                ma_rebuild(g);
+                if (song_moves(g))
+                    song_in(g, (g->s.song + 1) % 1000);     /* (its own melody with it) */
+                else
+                    ma_rebuild(g);
             }
             g->sec = nx;
             g->sec_bar = 0;
