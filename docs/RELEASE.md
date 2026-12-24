@@ -1,13 +1,20 @@
-# Manta 1.2.1
+# Manta 1.3
 
 A Latin band on the FM-1: generative grooves on the clave, the player leading it and taking the solo.
 
-New in 1.2.1:
+New in 1.3:
+
+- The whole mix finished: the band stands in one small room (its first reflections in stereo, SPACE's ROOM sets how
+  much), a little less boxy in the low-mids and more open on top.
+- GLUE (MENU, hold HOME, KNOB 4): a compressor over the band, FULL, SOFT or OFF. The sound stays the same wherever the
+  MASTER knob is.
+
+From 1.2.1:
 
 Faster knobs: a quick turn goes up to eight times as far on wide values (the tempo, the songs, PAN 3D's ANGLE);
 a slow turn is a step a click as ever. Styles, sounds and other lists stay a step a click at any speed.
 
-New in 1.2:
+From 1.2:
 
 - Another song at every power-on, in the style and with the settings you left; until now it was the last one again,
   on a new FM-1 always song 1.

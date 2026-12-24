@@ -1,6 +1,6 @@
 # Manta manual
 
-Manta 1.1. Every page, every card. Hold PLAY while the band plays to fade the song out. Four parts play: **PIANO** (the montuno), **BASS** (the tumbao), **HORNS** (the
+Manta 1.3. Every page, every card. Hold PLAY while the band plays to fade the song out. Four parts play: **PIANO** (the montuno), **BASS** (the tumbao), **HORNS** (the
 section, the solo trumpet and whatever you play on the keys) and **PERC** (the style's percussion set, on the clave).
 Knob 1 to 4 turn the four cards on the screen. A page's button pressed again goes to its second page where it has one.
 
@@ -82,11 +82,11 @@ and on, and SEQ and REC are yours to shape it.
 | **KEY** (SCL) | **KEY** the root. **SCALE** MIN, MAJ, DOR (dorian), HARM (harmonic minor). **CHORDS** a chord loop. **BARS** a chord lasts 1, 2 or 4 bars. |
 | **GROOVE** (ARP) | **SWING** on the sixteenths (salsa plays it straight, cumbia and bossa a little swung). **PIANO** the montuno's pattern, 1 to 4 of the style's own (the GUITAR has two a style: 1 and 3 the first, 2 and 4 the second). **BASS** the tumbao's pattern, 1 to 4. **FILLS** every 8, 4 or 2 bars, or none: the timbal's and the conga's fills into the next phrase. |
 | **MIX** (GLO) | the four parts' levels. |
-| **SPACE** (GLO again) | **ROOM** how much of the hall, and how long it rings: an open, airy hall, its low-mids kept out of the tail. **PLATE** more of the room on the horns and the piano. **WARMTH** a softer top, as an old record. **WIDTH** the stereo spread of the percussion and the piano. |
+| **SPACE** (GLO again) | **ROOM** how much of the hall, and how long it rings: an open, airy hall, its low-mids kept out of the tail; and the small room round the band, its first reflections, at 0 none of it. **PLATE** more of the room on the horns and the piano. **WARMTH** a softer top, as an old record. **WIDTH** the stereo spread of the percussion and the piano. |
 | **ARC** (ENV) | **ARC** ON: the song has its form (above), then the next song (one you changed by hand, or a set's, stays); LOOP: the same song again; OFF: the montuno on and on. **VERSO** 8 or 16 bars. **MON** the montuno, 8 or 16 bars. **MAMBO** the mambo and the moña in the form or not. |
 | **HARMONY** (ENV again) | **VAMP** ON: with ARC on, the montuno, the mambo and the moña leave the song's loop for a vamp of their own, a bar a chord: in minor the tonic and the dominant's seventh (i V7), in major the son's I IV V7 IV. **MOD** the key changing: OFF; LIFT, the mambo and the moña a whole tone up, back down for the cierre; ROUND (the default), each round from the tema a fourth up, as a descarga wanders (kept within a tritone of the song's key). The chords' names, the keys' glow and SNAP follow the key playing. The panel: the song's loop, the vamp and the key now. |
 | **SETS** (SAVE) | Eight sets: the whole song, style and all. **SET** picks one, **LOAD** and **STORE** turned right do it, **CLEAR** turned right three times empties it. |
-| **MENU** (hold HOME) | **COLOR** the palette: HAVANA by default (mango and palm), and Felucca's. **LOOK** FLAT or LINE. **SNAP** the keys: OFF, as you press them (the default), or ON, onto the scale. The panel: the version and the CPU, the audio's load. |
+| **MENU** (hold HOME) | **COLOR** the palette: HAVANA by default (mango and palm), and Felucca's. **LOOK** FLAT or LINE. **SNAP** the keys: OFF, as you press them (the default), or ON, onto the scale. **GLUE** the compressor over the whole band: FULL (the default), SOFT or OFF. The panel: the version and the CPU, the audio's load. |
 
 A style sets its tempo, sounds, key, chord loop, clave, groove, percussion, space and the solo's mute; MIX, PAN 3D,
 ARC and MENU stay yours.

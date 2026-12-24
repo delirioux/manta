@@ -272,6 +272,8 @@ void ma_defaults(ma_settings *s)
         s->bright[i] = 100;
     s->vamp = 1;
     s->modu = MA_MOD_ROUND;
+    s->spare = 0;
+    s->glue = MA_GLUE_FULL;
 }
 
 void ma_settings_fix(ma_settings *s)
@@ -323,6 +325,9 @@ void ma_settings_fix(ma_settings *s)
     s->vamp = s->vamp ? 1 : 0;
     if (s->modu >= MA_MODS)
         s->modu = MA_MOD_ROUND;
+    s->spare = 0;
+    if (s->glue >= MA_GLUES)
+        s->glue = MA_GLUE_FULL;
     for (int i = 0; i < 4; ++i)
         s->bright[i] = (uint8_t)clampi(s->bright[i], 0, 100);
 }
@@ -1150,6 +1155,7 @@ static void bar_line(ma_groove *g)
         g->s.palette = old.palette;
         g->s.look = old.look;
         g->s.keysnap = old.keysnap;
+        g->s.glue = old.glue;
         if (keep_song >= 0) {
             g->s.song = (uint16_t)keep_song;
             ma_song_sounds(&g->s);

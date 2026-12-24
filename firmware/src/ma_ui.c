@@ -117,6 +117,7 @@ static const uint8_t SV_BARS[] = {1, 2, 4}, SV_SECTION[] = {8, 16};
 static const uint8_t SV_ELEN[] = {1, 2, 3, 4, 6, 8, 12, 16};   /* EDIT's LEN, in sixteenths */
 static const char *const SN_ELEN[] = {"1/16", "1/8", "3/16", "1/4", "3/8", "1/2", "3/4", "1 BAR"};
 static const char *const SN_EUSE[] = {"STYLE", "MINE"};
+static const char *const SN_GLUE[] = {"OFF", "SOFT", "FULL"};
 static const char *const SN_MOD[] = {"OFF", "LIFT", "ROUND"};
 #define C_NUM(l, f) {l, SS_(f), SC_NUM, 0, 100, 5, 0, 0}
 #define C_LIST(l, f, n) {l, SS_(f), SC_LIST, 0, (int16_t)(sizeof n / sizeof n[0]) - 1, 1, n, 0}
@@ -144,7 +145,7 @@ static const mu_cdef MU_CARDS[MU_PAGES][4] = {
     [MU_PG_SETS] = {{"SET", 0, SC_SETSEL, 0, MA_SETS - 1, 1, 0, 0}, {"LOAD", 0, SC_LOAD, 0, 0, 1, 0, 0},
                     {"STORE", 0, SC_STORE, 0, 0, 1, 0, 0}, {"CLEAR", 0, SC_CLEAR, 0, 0, 1, 0, 0}},
     [MU_PG_MENU] = {{"COLOR", SS_(palette), SC_PAL, 0, 10, 1, 0, 0}, C_LIST("LOOK", look, SN_LOOK),
-                    C_LIST("SNAP", keysnap, SN_ONOFF), C_OFF},
+                    C_LIST("SNAP", keysnap, SN_ONOFF), C_LIST("GLUE", glue, SN_GLUE)},
     [MU_PG_SCOPES] = {C_NUM("HEAT", heat), C_LIST("CLAVE", clave, SN_CLAVE), C_LIST("SOLO", solo, SN_SOLO),
                       C_LIST("HITS", hits, SN_HITS)},
     [MU_PG_IPIANO] = {C_SND("SOUND", 0), {"PATTERN", SS_(montuno), SC_PAT, 0, 3, 1, SN_PATTERN, 0},
@@ -1124,6 +1125,7 @@ static void mu_load_set(ma_ui *u, int i)
     s.palette = g->s.palette;
     s.look = g->s.look;
     s.keysnap = g->s.keysnap;
+    s.glue = g->s.glue;
     ma_settings_fix(&s);
     if (g->edit >= 0)
         ma_edit_end(g, false);

@@ -93,7 +93,10 @@ typedef struct {
     uint8_t bright[4];                             /* the instrument pages' BRIGHT, 0..100 (100: the sound as it is) */
     uint8_t vamp;                                  /* HARMONY's VAMP: the montuno on its own two-chord vamp (ARC on) */
     uint8_t modu;                                  /* HARMONY's MOD: MA_MOD_* */
+    uint8_t spare;                                 /* (it fills the 1.2 record: GLUE after it, so an older record brings its default) */
+    uint8_t glue;                                  /* MENU's GLUE: the mix bus's compressor, MA_GLUE_* (ma_master.c) */
 } ma_settings;
+enum { MA_GLUE_OFF, MA_GLUE_SOFT, MA_GLUE_FULL, MA_GLUES };
 enum { MA_MOD_OFF, MA_MOD_LIFT, MA_MOD_ROUND, MA_MODS };   /* LIFT: the mambo and the moña a tone up; ROUND: each round
                                                     * from the tema a fourth up (the key wandering as a descarga's) */
 

@@ -262,6 +262,10 @@ static inline void mas_song(const ma_settings *s)
     song.g[G_RDAMP] = 40;                 /* (its top a little damped: air left in it, not a tiled room's dull wash) */
     song.g[G_RTYPE] = 2;                  /* (Felucca's HALL model: long and wide) */
     hl_lowcut = 3;                        /* (the send's low-mids cut, ~440 Hz: no boxy boom in the tail, open) */
+#if FELUCCA_MANTA
+    mam_room = s->room;                   /* (the mix bus: ma_master.c) */
+    mam_glue = s->glue;
+#endif
 }
 
 /* the block's controls into the tracks (the audio ISR, before the mix): the tone, the gain, the horns' place */

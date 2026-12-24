@@ -536,6 +536,7 @@ static int32_t part_buf[CTL];                            /* a part's block (mix_
 #define SM1_b part_buf
 #endif
 
+#if !FELUCCA_MANTA
 /* the model changed (to rt): the old one's block fades out (HALL's stereo difference with it), its buffers are
  * cleared, the new one starts from silence */
 static __attribute__((noinline)) void rev_switch(const int32_t *rev_in, int32_t *wet, uint32_t n, int32_t rt)
@@ -557,6 +558,7 @@ static __attribute__((noinline)) void rev_switch(const int32_t *rev_in, int32_t 
     rev_clear();
     fx.rtype = (uint8_t)rt;
 }
+#endif
 
 /* process the three buses for one block; sends in, wet stereo-equal out */
 static void fx_buses(const int32_t *cho_in, const int32_t *dly_in, const int32_t *rev_in, int32_t *wet,
@@ -592,6 +594,11 @@ static void fx_buses(const int32_t *cho_in, const int32_t *dly_in, const int32_t
         y += mulq15(x << 1, dmix);
         wet[i] = y;
     }
+#if FELUCCA_MANTA                                      /* (always HALL: ROOM and SPRING are not built, for the flash) */
+    (void)rt;
+    hl.side = 0;
+    rev_hall(rev_in, wet, n);
+#else
     rt = song.g[G_RTYPE];
     rt = rt == 1 || rt == 2 ? rt : 0;
     hl.side = 0;
@@ -603,6 +610,7 @@ static void fx_buses(const int32_t *cho_in, const int32_t *dly_in, const int32_t
         rev_spring(rev_in, wet, n);
     else
         rev_room(rev_in, wet, n);
+#endif
 }
 
 /* after the buses: HALL's stereo difference to the left and from the right of the dry mix (the wet bus adds the
@@ -1053,6 +1061,10 @@ static uint32_t mix_split(void)
 }
 #endif
 
+#if FELUCCA_MANTA
+#include "ma_master.c"                               /* Manta's mix bus: the room, the EQ, GLUE */
+#endif
+
 static void mix_block(int32_t *out, uint32_t n)
 {
     uint32_t i;
@@ -1093,6 +1105,9 @@ static void mix_block(int32_t *out, uint32_t n)
     fx_buses(send_c, send_d, send_r, wet, n);
     if (hl.side)
         rev_side_mix(mix_l, mix_r, n);                  /* HALL: stereo */
+#if FELUCCA_MANTA
+    mam_block(mix_l, mix_r, wet, n);
+#endif
     if (scope_mix)
         scope_take_mix(n);
     if (perf) {

@@ -4,6 +4,7 @@
  * palette written out, and the layout lint (from Tuna's and Flyfish's UI tests): every text inside its canvas, not
  * cut, not ellipsised unless it is a name, no two texts of one canvas overlapping.
  *   tests/ma_ui_test.sh [OUTDIR]     (exit 0: all passed; PNGs and a GIF of PLAY under OUTDIR) */
+#include <stddef.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -376,6 +377,18 @@ int main(int argc, char **argv)
     CHECK(ui.page == MU_PG_MENU, "HOME held: MENU");
     shot("18_menu");
     all_palettes("menu");
+    CHECK(g.s.glue == MA_GLUE_FULL, "GLUE: FULL by default");
+    mu_knob(&ui, MU_K4, -1);
+    CHECK(g.s.glue == MA_GLUE_SOFT, "KNOB 4: GLUE SOFT");
+    {
+        ma_settings old = g.s;                 /* a 1.2 record ends at GLUE's spare byte: GLUE its default */
+        ma_settings s;
+        ma_defaults(&s);
+        memcpy(&s, &old, 56);
+        ma_settings_fix(&s);
+        CHECK(offsetof(ma_settings, glue) == 56 && s.glue == MA_GLUE_FULL, "a 1.2 record: GLUE FULL");
+    }
+    mu_knob(&ui, MU_K4, 1);
     press(MU_B_HOME);
     CHECK(ui.page == MU_PG_SCOPES, "HOME: SCOPES");
     press(MU_B_HOME);

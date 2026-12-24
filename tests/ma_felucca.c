@@ -96,6 +96,7 @@ int main(int argc, char **argv)
     if (getenv("PIANO")) G.s.snd[MA_PIANO] = (uint8_t)env_int("PIANO", 0);
     if (getenv("BASS")) G.s.snd[MA_BASS] = (uint8_t)env_int("BASS", 0);
     only_events = env_int("EVENTS", -1);
+    if (getenv("GLUE")) G.s.glue = (uint8_t)env_int("GLUE", 2);
     if (getenv("P3")) G.s.p3mode = (uint8_t)env_int("P3", 0);
     only_part = env_int("PART", -1);
     ma_settings_fix(&G.s);
