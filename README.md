@@ -1,6 +1,6 @@
 **Patched for FM-1 units with the new chipset.**
 
-**[Quick cheat sheet](docs/CHEATSHEET.md): every control and what it does.**
+**[Quick cheat sheet](https://delirioux.github.io/manta/cheatsheet/): every control and what it does.**
 
 # Manta
 
@@ -85,7 +85,7 @@ its number.
 
 ## Everything
 
-The [manual](docs/MANUAL.md) has every page and card; the [cheat sheet](docs/CHEATSHEET.md) has them on one page.
+The [manual](docs/MANUAL.md) has every page and card; the [cheat sheet](https://delirioux.github.io/manta/cheatsheet/) has them on one page.
 
 <p align="center">
 <img src="docs/screens/scopes.png" alt="SCOPES" width="200">

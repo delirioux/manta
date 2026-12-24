@@ -8,6 +8,7 @@
   firmware/manta-X.Y-VER.fwsc  the package (+ LICENSE, LICENSING.md, LICENSES/: it holds JieLi SDK files under
                               Apache-2.0, see LICENSING.md)
   try/                        the browser build (build/ma_emu, web/emu/ma_build.sh), when it was built
+  cheatsheet/                 the cheat sheet (docs/cheatsheet.html, a fragment) as a page (fmhub.json's "cheat")
   manta-logo.png
 
   web/ma_make_site.py build/felucca.fwsc VERSION OUT_DIR
@@ -94,6 +95,22 @@ def waiting(out):
     print(f"site: {out}: waiting for the first release" + (", the test build under dev/" if dev else ""))
 
 
+def cheat(out):
+    """the cheat sheet as a page of its own, with this version on it"""
+    ver = re.search(r'#define MA_VERSION "([^"]*)"', (ROOT / "firmware/src/ma_version.h").read_text(encoding="utf-8"))[1]
+    frag = (ROOT / "docs/cheatsheet.html").read_text(encoding="utf-8")
+    frag, n = re.subn(r"FM-1 · [0-9.]+", f"FM-1 · {ver}", frag)
+    if n != 1:
+        raise SystemExit("docs/cheatsheet.html must have its version (FM-1 · X.Y) once")
+    d = Path(out) / "cheatsheet"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,'
+        'initial-scale=1"><title>Manta cheat sheet</title><link rel="icon" href="../manta-logo.png"></head>'
+        '<body style="margin:0;background:#0B0906;display:flex;justify-content:center"><div style="max-width:380px;'
+        'width:100%;box-sizing:border-box;padding:28px 16px 16px">' + frag + "</div></body></html>\n", encoding="utf-8")
+
+
 def main(pkg, build, out):
     version = f"{ma_version()} ({build})"
     test = build.startswith("dev-")                 # a build from dev: said so on both pages
@@ -135,6 +152,7 @@ def main(pkg, build, out):
         encoding="utf-8")
     for doc in ("LICENSE", "LICENSING.md"):
         shutil.copy(ROOT / doc, fw / doc)
+    cheat(out)
     shutil.copy(ROOT / "docs/manta-logo.png", out / "manta-logo.png")
     emu = ROOT / os.environ.get("MA_EMU_DIR", "build/ma_emu")   # (the browser build of this package's branch)
     try_link = ""
