@@ -1,6 +1,6 @@
 # Manta manual
 
-Manta 1.3. Every page, every card. Hold PLAY while the band plays to fade the song out. Four parts play: **PIANO** (the montuno), **BASS** (the tumbao), **HORNS** (the
+Manta 1.3.1. Every page, every card. Hold PLAY while the band plays to fade the song out. Four parts play: **PIANO** (the montuno), **BASS** (the tumbao), **HORNS** (the
 section, the solo trumpet and whatever you play on the keys) and **PERC** (the style's percussion set, on the clave).
 Knob 1 to 4 turn the four cards on the screen. A page's button pressed again goes to its second page where it has one.
 

@@ -996,7 +996,9 @@ static __attribute__((noinline)) void perf_master(int32_t *out, uint32_t n)
         mix_l[i] = (((mix_l[i] + wet[i]) >> 2) * mg) >> 10;
         mix_r[i] = (((mix_r[i] + wet[i]) >> 2) * mg) >> 10;
     }
+#if !FELUCCA_MANTA
     perf_block(mix_l, mix_r, n);
+#endif
     for (i = 0; i < n; i++) {
         int32_t l = mix_l[i], r = mix_r[i];
         master_out(&l, &r);
@@ -1073,7 +1075,11 @@ static void mix_block(int32_t *out, uint32_t n)
     for (i = 0; i < n; i++)
         send_c[i] = send_d[i] = send_r[i] = mix_l[i] = mix_r[i] = 0;
     events_block(n);
+#if FELUCCA_MANTA
+    perf = 0;                                           /* (no FX layer in Manta) */
+#else
     perf = perf_begin(n);                               /* the FX hold layer at work (perform.c) */
+#endif
 #if FELUCCA_CPU2
     uint32_t m = C1_ON() ? C1_SPLIT() & ((1u << NPART) - 1u) : 0u;
     if (m && !C1_RUN(c1_parts, m | n << 8))

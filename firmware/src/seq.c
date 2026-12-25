@@ -667,7 +667,9 @@ static __attribute__((noinline)) void perf_key_press(uint32_t k, int down)
     if (down) {
         e = perf_key(k);
         kb_fx[k] = (uint8_t)(e + 1u);
+#if !FELUCCA_MANTA                                     /* (Manta has no FX layer: perform.c's effects are not built in) */
         perf_press(e, 1);
+#endif
         return;
     }
     if (!kb_fx[k])
@@ -677,7 +679,9 @@ static __attribute__((noinline)) void perf_key_press(uint32_t k, int down)
     for (j = 0; j < 27u; j++)
         if (kb_fx[j] == e + 1u)
             return;
+#if !FELUCCA_MANTA
     perf_press(e, 0);
+#endif
 }
 
 /* the map changed (ui_layer.c: PRESETS with a key held, EDIT, a settings load): a white key held takes its new

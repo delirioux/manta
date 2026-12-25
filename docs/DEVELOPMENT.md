@@ -48,7 +48,7 @@ Manta's files are `firmware/src/ma_*`, `tests/ma_*`, `tools/ma_*`, `web/ma_*` an
 | --- | --- |
 | `ma_groove.h/.c` | the engine: twelve styles, the chord loops, the clave and the two-bar patterns of each part and each drum, the form, BAND HIT and the descarga, the mambo, the solo (its phrases, its mute, PAN 3D), swing and human timing. Plain C, no Felucca: it runs on the host as it does on the FM-1 |
 | `ma_sounds.h` | the sounds on Felucca's engines and their trims, the kit's notes and their General MIDI notes, and how the cards set a part's track (level, place, sends, the matrix's tone, gain and place slots) |
-| `ma_master.c` | the mix bus (in `fx.c`'s `mix_block`, before MASTER): the room's first reflections, the fixed EQ, GLUE's compressor. Felucca's ROOM and SPRING reverbs are not built in Manta (always HALL), which pays for it in flash |
+| `ma_master.c` | the mix bus (in `fx.c`'s `mix_block`, before MASTER): the room's first reflections, the fixed EQ, GLUE's compressor. Felucca's ROOM and SPRING reverbs are not built in Manta (always HALL), which pays for it in flash. Nor are the engines LOFI, VOICE, TRIO, GRAIN, DRUM and NOISE (`engines.c`, `ENG_OPT`: a sound that wants one takes it out of there) or the FX layer (`perform.c`) |
 | `ma_ui.h/.c` | the twelve pages, the cards, the styles list, the sets, on Felucca's `gfx.c` |
 | `ma_fw.c` | the glue: the groove on the tracks and MIDI out, loading a part's sound when it changes, the panel and its LEDs, the settings and the sets in flash, the splash |
 | `ma_logo.inc` | the splash logo, made by `tools/ma_logo.py` from the same drawing as `assets/logo.svg` (`tools/draw_logo.py`) |

@@ -1,8 +1,13 @@
-# Manta 1.3
+# Manta 1.3.1
 
 A Latin band on the FM-1: generative grooves on the clave, the player leading it and taking the solo.
 
-New in 1.3:
+New in 1.3.1:
+
+- Leaner: Felucca's engines and hold-to-play effects that Manta never uses are left out, about 37 KB of flash free for
+  what comes next. It plays and sounds as 1.3.
+
+From 1.3:
 
 - The whole mix finished: the band stands in one small room (its first reflections in stereo, SPACE's ROOM sets how
   much), a little less boxy in the low-mids and more open on top.
