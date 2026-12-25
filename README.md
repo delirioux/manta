@@ -2,6 +2,8 @@
 
 **[Quick cheat sheet](https://delirioux.github.io/manta/cheatsheet/): every control and what it does.**
 
+**[Manta button map basic](docs/button-map-basic.png): where each button takes you, on one page.**
+
 # Manta
 
 <p align="center"><img src="docs/manta-logo.png" alt="Manta" width="256"></p>
