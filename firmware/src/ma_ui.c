@@ -358,14 +358,19 @@ static void mu_draw_head(ma_ui *u)
     if (!u->force && sig == u->sig_head)
         return;
     u->sig_head = sig;
+    /* a text too long for its room has the badge's and the battery's too while it shows, a longer one the tempo's: its
+     * end is often its number (cv_text_fit: the host's layout lint reports one that is cut even so) */
+    int32_t mw = text_w(&AF_S, m) + (m[0] == 'N' ? 3 : 0), room = 208 - (bd[0] ? text_w(&AF_S, bd) + 12 : 0) - 106;
+    bool wide = mw > room, longer = mw > 234 - 106 && !hot;
+    if (wide) bd[0] = 0;
+    int32_t mx = longer ? 24 : 106, right = wide ? 234 : 208;
     cv_begin(240, MU_HEAD, T_BG);
     mu_icon_mid(8, MU_HEAD / 2, 16, g->playing ? ICON_X_PLAY : ICON_X_STOP, g->playing ? T_THEME : T_MID, T_BG);
-    mu_icon_mid(54, MU_HEAD / 2, 16, ICON_TEMPO, T_MID, T_BG);
+    if (!longer) mu_icon_mid(54, MU_HEAD / 2, 16, ICON_TEMPO, T_MID, T_BG);
     mu_fmt_int(b, g->s.bpm);
-    cv_text_on(72, CAP_IN(M, MU_HEAD), &AF_M, b, hot ? T_ACCENT : T_THEME, T_BG);
-    int32_t right = 208;
+    if (!longer) cv_text_on(72, CAP_IN(M, MU_HEAD), &AF_M, b, hot ? T_ACCENT : T_THEME, T_BG);
     if (bd[0]) {                                   /* the badge: the key up or HELD, in the accent */
-        int32_t w = text_w(&AF_S, bd) + 10;
+        int32_t w = text_w(&AF_S, bd) + 6;
         cv_rrect(right - w, 4, w, MU_HEAD - 8, 3, T_ACCENT, T_BG);
         cv_text_in(right - w, 4 + CAP_IN(S, MU_HEAD - 8), w, &AF_S, bd, T_INK, T_ACCENT);
         right -= w + 6;
@@ -373,13 +378,13 @@ static void mu_draw_head(ma_ui *u)
     if (m[0]) {
         bool sec = g->playing && u->msg_ms <= 0 && g->next_style < 0 && g->next_song < 0;
         if (m[0] == 'N' && m[1] == 'E' && m[2] == 'X' && m[3] == 'T' && m[4] == ' ') {   /* NEXT in the accent */
-            int32_t x = cv_text_on(106, CAP_IN(S, MU_HEAD), &AF_S, "NEXT", T_ACCENT, T_BG) + 5;
-            cv_free_text(x, CAP_IN(S, MU_HEAD), &AF_S, m + 5, T_TEXT, T_BG, right - x);
+            int32_t x = cv_text_on(mx, CAP_IN(S, MU_HEAD), &AF_S, "NEXT", T_ACCENT, T_BG) + 5;
+            cv_text_fit(x, CAP_IN(S, MU_HEAD), &AF_S, m + 5, T_TEXT, T_BG, right - x);
         } else {
-            cv_free_text(106, CAP_IN(S, MU_HEAD), &AF_S, m, sec ? T_ACCENT : T_TEXT, T_BG, right - 106);
+            cv_text_fit(mx, CAP_IN(S, MU_HEAD), &AF_S, m, sec ? T_ACCENT : T_TEXT, T_BG, right - mx);
         }
     }
-    {
+    if (!wide) {
         static const uint8_t BAT[5] = {ICON_X_BAT0, ICON_X_BAT1, ICON_X_BAT3, ICON_X_BAT4, ICON_X_BAT_CHG};
         int lv = mu_clampi(u->batt, 0, 4);
         mu_icon_mid(214, MU_HEAD / 2, 24, BAT[lv], lv == 1 ? T_ACCENT : lv == 0 ? T_MID : T_THEME, T_BG);

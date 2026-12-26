@@ -1,6 +1,11 @@
-# Manta 1.3.1
+# Manta 1.3.2
 
 A Latin band on the FM-1: generative grooves on the clave, the player leading it and taking the solo.
+
+New in 1.3.2:
+
+- The messages at the top of the screen show whole, their numbers too ("STORED IN SET 3"): a long one has the battery's room
+  while it shows, a very long one the tempo's.
 
 New in 1.3.1:
 
