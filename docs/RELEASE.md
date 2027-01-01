@@ -1,6 +1,11 @@
-# Manta 1.3.2
+# Manta 1.3.3
 
 A Latin band on the FM-1: generative grooves on the clave, the player leading it and taking the solo.
+
+New in 1.3.3:
+
+- The FM-1 shows how an install goes: UPDATING with a bar and a percentage, and the keys light up from left to right
+  along with it, in place of a black screen. If the cable drops it says USB LOST, and at the end DONE.
 
 New in 1.3.2:
 
