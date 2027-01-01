@@ -134,4 +134,4 @@ Manta is by delirioux and Claude. The percussion is from the [Versilian Communit
 Library](https://github.com/sgossner/VCSL) (CC0), and so is the upright; and so is the tenor sax; the trumpet, the trombone and the violins
 from [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE) (CC0); the rest is Manta's, built on
 [Sill](https://github.com/delirioux/sill), [Tuna](https://github.com/delirioux/tuna) and Felucca by Leo Kuroshita
-(Hügelton Instruments). See [CREDITS.md](CREDITS.md) and [LICENSING.md](LICENSING.md). GPL-3.0-only.
+(Hügelton Instruments); the update loader's screen by Charles Vestal and Henri David, its key lights by KarolGralewski (felucca-bsp). See [CREDITS.md](CREDITS.md) and [LICENSING.md](LICENSING.md). GPL-3.0-only.
